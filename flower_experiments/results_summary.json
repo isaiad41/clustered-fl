@@ -1,0 +1,33 @@
+[
+  {
+    "experiment_name": "mvp_test",
+    "dataset": "mvp",
+    "strategy": "",
+    "attack": "none",
+    "alpha": "",
+    "seed": "",
+    "final_accuracy": 0.3329,
+    "final_loss": 1.8348003129959107,
+    "best_accuracy": 0.3429,
+    "elapsed_minutes": 2.0603831013043723,
+    "num_rounds": 10,
+    "round_accuracies": [
+      0.082,
+      0.1476,
+      0.2393,
+      0.1678,
+      0.2763,
+      0.2754,
+      0.3268,
+      0.3429,
+      0.2904,
+      0.3306,
+      0.3329
+    ],
+    "num_recorded_rounds": 11,
+    "rounds_to_20pct": 2,
+    "rounds_to_30pct": 6,
+    "rounds_to_40pct": null,
+    "rounds_to_50pct": null
+  }
+]

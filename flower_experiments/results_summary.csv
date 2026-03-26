@@ -1,0 +1,2 @@
+experiment_name,dataset,strategy,attack,alpha,seed,final_accuracy,final_loss,best_accuracy,elapsed_minutes,num_rounds,num_recorded_rounds,rounds_to_20pct,rounds_to_30pct,rounds_to_40pct,rounds_to_50pct
+mvp_test,mvp,,none,,,0.3329,1.8348003129959107,0.3429,2.0603831013043723,10,11,2,6,,

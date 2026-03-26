@@ -1,0 +1,11 @@
+# Kardam baseline on CIFAR-10
+base: ../base.yaml
+
+experiment_name: "cifar10_kardam_none_a0.01_s42"
+strategy: "kardam"
+
+dataset: "cifar10"
+hidden_dim: 512
+num_classes: 10
+alpha: 0.01
+kardam_momentum: 0.9

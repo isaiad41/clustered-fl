@@ -1,0 +1,39 @@
+# MVP config — quick 10-round test on CIFAR-10 with 10 clients
+# For verifying that code runs end-to-end before big experiments
+
+experiment_name: "mvp_test"
+seed: 42
+device: "cpu"
+
+num_clients: 10
+num_rounds: 10
+clients_per_round: 0.5
+local_epochs: 1
+local_lr: 0.01
+local_momentum: 0.9
+local_weight_decay: 0.0001
+local_batch_size: 64
+
+strategy: "bcafl"
+model_type: "convnet2"
+hidden_dim: 128
+num_classes: 10
+
+dataset: "cifar10"
+data_root: "./data"
+alpha: 0.1
+val_ratio: 0.1
+
+num_clusters: 3
+cluster_method: "kmeans"
+entropy_weight: 0.1
+ma_peers: 0
+
+attack_type: "none"
+attack_ratio: 0.0
+
+eval_frequency: 1
+save_per_round: true
+
+output_dir: "./results"
+log_level: "INFO"

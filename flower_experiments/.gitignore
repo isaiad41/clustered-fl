@@ -1,0 +1,26 @@
+# BCAFL Flower Experiments
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Data
+data/
+
+# Results (large, don't commit)
+results/
+figures/
+
+# Notification credentials (NEVER commit)
+notify_config.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

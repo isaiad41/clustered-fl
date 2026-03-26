@@ -1,0 +1,37 @@
+# Base configuration — shared defaults for all experiments
+experiment_name: "default"
+seed: 42
+device: "cuda"
+
+num_clients: 20
+num_rounds: 500
+clients_per_round: 0.5
+local_epochs: 1
+local_lr: 0.001
+local_momentum: 0.9
+local_weight_decay: 0.001
+local_batch_size: 128
+
+# LR decay: lr_t = local_lr * (lr_decay ^ round)
+lr_decay: 1.0
+
+# Early stopping: stop if no improvement for N rounds
+patience: 50
+# Divergence: stop if loss exceeds this value
+max_loss: 100.0
+
+model_type: "convnet2"
+
+dataset: "cifar10"
+data_root: "./data"
+alpha: 0.01
+val_ratio: 0.1
+
+attack_type: "none"
+attack_ratio: 0.0
+
+eval_frequency: 1
+save_per_round: true
+
+output_dir: "./results"
+log_level: "INFO"

@@ -1,0 +1,11 @@
+# FedProx baseline on CIFAR-10
+base: ../base.yaml
+
+experiment_name: "cifar10_fedprox_none_a0.01_s42"
+strategy: "fedprox"
+
+dataset: "cifar10"
+hidden_dim: 512
+num_classes: 10
+alpha: 0.01
+proximal_mu: 0.01

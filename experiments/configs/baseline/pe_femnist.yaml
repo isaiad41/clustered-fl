@@ -1,0 +1,63 @@
+use_gpu: True
+device: 0
+
+federate:
+  mode: standalone
+  total_round_num: 100
+  client_num: 20              # 增加到20 (from 10)
+  share_local_model: False
+  sample_client_rate: 0.5     # 每轮10个clients (from 5)
+
+data:
+  root: data/
+  type: femnist
+  splits: [0.6,0.2,0.2]
+  subsample: 0.05             # 增加到0.05 (from 0.01, ~87 clients)
+  splitter: lda
+  splitter_args: [{'alpha': 0.1}]
+  transform: [['ToTensor'], ['Normalize', {'mean': [0.9637], 'std': [0.1592]}]]
+
+dataloader:
+  batch_size: 128             # 增加到128 (from 32)
+
+model:
+  type: convnet2
+  hidden: 4096                # 增加到4096 (from 2048)
+  out_channels: 62
+
+train:
+  local_update_steps: 10      # 增加到10 (from 5)
+  batch_or_epoch: epoch
+  optimizer:
+    type: SGD
+    lr: 0.01
+    momentum: 0.9
+    weight_decay: 0.0001
+
+criterion:
+  type: CrossEntropyLoss
+
+trainer:
+  type: cvtrainer
+
+eval:
+  freq: 5
+  metrics: ['acc', 'correct']
+
+aggregator:
+  robust_rule: pe
+  pe_synthetic_data_path: data/synthetic/femnist_real/
+  pe_dataset_type: femnist
+  pe_evaluation_metric: accuracy
+  pe_batch_size: 64
+  pe_temperature: 1.0
+  pe_min_weight: 0.01
+
+wandb:
+  use: False
+
+early_stop:
+  patience: 20
+  delta: 0.0
+
+seed: 42

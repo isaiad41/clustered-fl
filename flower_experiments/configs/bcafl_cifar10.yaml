@@ -1,0 +1,16 @@
+# BCAFL on CIFAR-10 — paper main experiment
+base: base.yaml
+
+experiment_name: "cifar10_bcafl_none_a0.01_s42"
+strategy: "bcafl"
+
+dataset: "cifar10"
+hidden_dim: 512
+num_classes: 10
+alpha: 0.01
+
+# BCAFL-specific
+num_clusters: 4
+cluster_method: "kmedoids"
+entropy_weight: 0.1
+ma_peers: 0  # evaluate all peers
